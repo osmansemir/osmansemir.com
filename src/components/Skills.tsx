@@ -1,3 +1,4 @@
+import { content } from "@/data/content";
 import SectionTitle from "@/components/SectionTitle";
 import { Marquee } from "@/components/ui/Marquee";
 import { skillsData1, skillsData2, skillsData3 } from "@/data/skillsData";
@@ -28,7 +29,7 @@ function Skill({ skill }: { skill: Skill }) {
 export default function Skills() {
   return (
     <section className="relative w-full">
-      <SectionTitle>Skills and Tech Stack</SectionTitle>
+      <SectionTitle>{content.skills.heading}</SectionTitle>
       <div className="relative">
         <Marquee pauseOnHover className="[--duration:40s] overflow-x-hidden">
           {skillsData1.map((skill) => (
