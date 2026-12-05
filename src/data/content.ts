@@ -5,7 +5,7 @@ export const EMAIL = "hello@osmansemir.com";
 
 export const content = {
   hero: {
-    // {{OSMAN: confirm or edit the headline.}}
+    // Kept for now (Osman, 2026-12-05); revisit once data projects are added.
     headline: "I build websites and data tools for businesses in Dubai.",
     supporting:
       "Full-stack developer, now adding data analytics. I came to code from applied biology, research and teaching. Open to freelance projects and full-time roles.",
@@ -35,7 +35,6 @@ export const content = {
     heading: "Have a project or a role in mind?",
     body: "Tell me about it. Email is the quickest way to reach me.",
     primaryCta: "Email me",
-    // {{OSMAN: is public/resume.pdf current?}}
     secondaryCta: "Download resume",
   },
 } as const;

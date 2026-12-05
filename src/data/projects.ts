@@ -48,6 +48,24 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "alhamdannour",
+    title: "Al Hamdan Nour",
+    summary:
+      "Product catalogue for Al Hamdan Nour, a Dubai trading company, showing its Faster Clean cleaning range to supermarkets, hotels and resellers.",
+    challenge:
+      "English and right-to-left Arabic from one codebase, with every product page, WhatsApp enquiry, sitemap and search listing generated from a single data file.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Cloudflare"],
+    links: {
+      live: "https://alhamdannour.com",
+      // {{OSMAN: repo is private; make it public to add a "View source" link.}}
+    },
+    featured: false,
+    image: {
+      src: "/projects/alhamdannour.webp",
+      alt: "Al Hamdan Nour homepage: headline “Extra-power cleaning, supplied in bulk across Dubai” beside Faster Clean detergent bottles and soap packs",
+    },
+  },
+  {
     id: "mindvale",
     title: "Mindvale",
     summary:
