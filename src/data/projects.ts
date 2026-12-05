@@ -25,6 +25,20 @@ export interface Project {
   image: { src: string; alt: string };
   /** Optional short caveat shown under the links. */
   note?: string;
+  /**
+   * Alternative views of the same project, switched with a toggle under the
+   * image (the featured project's EN ⇄ AR centrepiece). The first one should
+   * match `image`.
+   */
+  views?: {
+    caption: string;
+    options: {
+      id: string;
+      label: string;
+      lang: string;
+      image: { src: string; alt: string };
+    }[];
+  };
 }
 
 export const projects: Project[] = [
@@ -41,7 +55,7 @@ export const projects: Project[] = [
       live: "https://tajalras.net",
       source: "https://github.com/osmansemir/tajalras.net",
     },
-    featured: true,
+    featured: false,
     image: {
       src: "/projects/tajalras.webp",
       alt: "Taj Alras homepage: headline “Wholesale supply for UAE businesses since 2003” beside a dotted globe",
@@ -59,10 +73,33 @@ export const projects: Project[] = [
       live: "https://alhamdannour.com",
       // {{OSMAN: repo is private; make it public to add a "View source" link.}}
     },
-    featured: false,
+    featured: true,
     image: {
       src: "/projects/alhamdannour.webp",
-      alt: "Al Hamdan Nour homepage: headline “Extra-power cleaning, supplied in bulk across Dubai” beside Faster Clean detergent bottles and soap packs",
+      alt: "Al Hamdan Nour homepage in English: headline “Extra-power cleaning, supplied in bulk across Dubai” beside Faster Clean detergent bottles and soap packs",
+    },
+    views: {
+      caption: "Same site, same code: Arabic pages flip to right-to-left.",
+      options: [
+        {
+          id: "en",
+          label: "English",
+          lang: "en",
+          image: {
+            src: "/projects/alhamdannour.webp",
+            alt: "Al Hamdan Nour homepage in English: headline “Extra-power cleaning, supplied in bulk across Dubai” beside Faster Clean detergent bottles and soap packs",
+          },
+        },
+        {
+          id: "ar",
+          label: "العربية",
+          lang: "ar",
+          image: {
+            src: "/projects/alhamdannour-ar.webp",
+            alt: "The same homepage in Arabic, laid out right to left: logo and headline on the right, products on the left",
+          },
+        },
+      ],
     },
   },
   {

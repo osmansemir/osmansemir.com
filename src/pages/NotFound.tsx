@@ -1,35 +1,31 @@
-import { ModeToggle } from "@/components/mode-toggle";
-import { Button } from "@/components/ui/button";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 function NotFound() {
   return (
-    <main
-      role="main"
-      className="relative w-full min-h-screen flex justify-center items-center px-5"
-    >
-      <ModeToggle />
-      <div className="flex flex-col items-center gap-4 text-center">
-        <span className="bg-yellowish text-foreground dark:text-background rounded-full px-5 py-1 font-bold">
-          404
-        </span>
-        <h1 className="font-serif text-5xl font-bold md:text-7xl">
+    <div id="top">
+      <Header />
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-[1120px] px-6 py-24 outline-none md:py-40"
+      >
+        <p className="text-caption font-semibold text-muted">404</p>
+        <h1 className="mt-2 font-display text-h1 md:text-display">
           Page not found
         </h1>
-        <p className="text-xl text-muted-foreground">
+        <p className="mt-6 text-lead text-muted">
           The page you’re looking for doesn’t exist or has moved.
         </p>
-        <div className="relative isolate mt-6">
-          <Button
-            asChild
-            size="lg"
-            className="font-bold hover:bg-bluish text-xl text-foreground border-0 dark:text-background cursor-pointer bg-bluish dark:border-0 active:translate-1 z-10"
-          >
-            <a href="/">Back to home</a>
-          </Button>
-          <div className=" bg-foreground absolute inset-0 rounded-full -z-10 h-10 translate-1" />
-        </div>
-      </div>
-    </main>
+        <a
+          href="/"
+          className="mt-10 inline-flex rounded-full bg-accent px-7 py-3 text-lead font-semibold text-on-accent"
+        >
+          Back to home
+        </a>
+      </main>
+      <Footer />
+    </div>
   );
 }
 

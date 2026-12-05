@@ -2,8 +2,19 @@
 // Lines marked {{OSMAN:…}} need Osman's confirmation or input.
 
 export const EMAIL = "hello@osmansemir.com";
+export const LINKS = {
+  github: "https://github.com/osmansemir",
+  linkedin: "https://www.linkedin.com/in/osman-semir/",
+  resume: "/resume.pdf",
+};
 
 export const content = {
+  nav: [
+    { href: "/#work", label: "Work" },
+    { href: "/#about", label: "About" },
+    { href: "/#contact", label: "Contact" },
+  ],
+
   hero: {
     // Kept for now (Osman, 2026-12-05); revisit once data projects are added.
     headline: "I build websites and data tools for businesses in Dubai.",
@@ -27,14 +38,25 @@ export const content = {
     sourceLabel: "View source",
   },
 
-  skills: {
+  tools: {
     heading: "Tools I use",
+    groups: [
+      {
+        name: "Frontend",
+        items: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+      },
+      {
+        name: "Backend",
+        items: ["Node.js", "Express", "PostgreSQL", "Supabase", "MongoDB"],
+      },
+      { name: "Data", items: ["SQL", "Power BI (studying for PL-300)"] },
+    ],
   },
 
   contact: {
     heading: "Have a project or a role in mind?",
     body: "Tell me about it. Email is the quickest way to reach me.",
     primaryCta: "Email me",
-    secondaryCta: "Download resume",
+    secondaryCta: "Download resume (PDF)",
   },
 } as const;
