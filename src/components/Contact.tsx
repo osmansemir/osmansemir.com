@@ -1,45 +1,47 @@
-import SectionTitle from "./SectionTitle";
-import { Button } from "./ui/button";
 import ReactGA from "react-ga4";
+import { content, EMAIL, LINKS } from "@/data/content";
+
+// The download itself is a plain link; this only records the GA event.
+const trackResumeDownload = () => {
+  ReactGA.event({
+    category: "CV",
+    action: "Download",
+    label: "CV_PDF_Download",
+  });
+};
 
 export default function Contact() {
-  const handleDownload = () => {
-    ReactGA.event({
-      category: "CV",
-      action: "Download",
-      label: "CV_PDF_Download",
-    });
-
-    const link = document.createElement("a");
-    link.href = `${import.meta.env.BASE_URL}resume.pdf`;
-    link.download = "Osman_Semir_CV.pdf";
-    link.click();
-  };
+  const { contact } = content;
   return (
-    <section className="max-md:px-5 relative flex flex-col justify-center items-center py-10 z-30 mb-20">
-      <SectionTitle>Contact</SectionTitle>
-      <h3 className="text-3xl font-bold mb-2">Get In Touch</h3>
-      <p className="mx-auto max-w-[600px] text-center text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-        Want to reach out?{" "}
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="mx-auto w-full max-w-[1120px] scroll-mt-6 px-6 py-16 md:py-24"
+    >
+      <h2
+        id="contact-heading"
+        className="max-w-[20ch] font-display text-h3 text-balance md:text-h1"
+      >
+        {contact.heading}
+      </h2>
+      <p className="mt-4 max-w-[65ch] text-lead text-muted">{contact.body}</p>
+      <a
+        href={`mailto:${EMAIL}`}
+        className="mt-10 inline-block break-all font-semibold text-accent text-[clamp(1.5rem,6.5vw,2.75rem)] leading-tight underline decoration-[3px] underline-offset-[6px] hover:decoration-[5px]"
+      >
+        <span className="sr-only">{contact.primaryCta}: </span>
+        {EMAIL}
+      </a>
+      <p className="mt-8">
         <a
-          className="text-bluish hover:underline"
-          href="mailto:hello@osmansemir.com"
+          href={LINKS.resume}
+          download="Osman_Semir_CV.pdf"
+          onClick={trackResumeDownload}
+          className="font-semibold underline decoration-2 underline-offset-4 hover:decoration-[3px]"
         >
-          Send me an email
+          {contact.secondaryCta}
         </a>
-        . I’ll do my best to reply soon. I’m always open to genuine
-        conversations and collaborations, but I don’t respond to sales or spam.
       </p>
-      <div className="relative isolate mt-6">
-        <Button
-          onClick={handleDownload}
-          size="lg"
-          className="font-bold hover:bg-bluish text-xl text-foreground border-0 dark:text-background cursor-pointer bg-bluish dark:border-0 active:translate-1 z-10"
-        >
-          Download Resume
-        </Button>
-        <div className=" bg-foreground absolute inset-0 rounded-full -z-10 h-10 translate-1" />
-      </div>
     </section>
   );
 }
