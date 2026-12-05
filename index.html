@@ -70,6 +70,49 @@
       content="https://www.osmansemir.com/og-image.png"
     />
 
+    <!-- Structured data: tells search engines who the site is about. Facts mirror src/data/content.ts. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.osmansemir.com/#website",
+            "url": "https://www.osmansemir.com/",
+            "name": "Osman Semir",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://www.osmansemir.com/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.osmansemir.com/#person",
+            "name": "Osman Semir",
+            "url": "https://www.osmansemir.com/",
+            "jobTitle": "Full-stack developer",
+            "email": "mailto:hello@osmansemir.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Dubai",
+              "addressCountry": "AE"
+            },
+            "knowsAbout": [
+              "React",
+              "Next.js",
+              "TypeScript",
+              "Node.js",
+              "PostgreSQL",
+              "SQL",
+              "Power BI"
+            ],
+            "sameAs": [
+              "https://github.com/osmansemir",
+              "https://www.linkedin.com/in/osman-semir/"
+            ]
+          }
+        ]
+      }
+    </script>
+
     <!-- Apply the saved theme before first paint so the prerendered page doesn't flash. -->
     <script>
       (function () {
