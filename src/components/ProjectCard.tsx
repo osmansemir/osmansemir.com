@@ -1,6 +1,5 @@
 import type { Project } from "@/types";
 import { Button } from "./ui/button";
-import VideoPlayer from "./Video-player";
 import { cn } from "@/lib/utils";
 
 export default function ProjectCard({
@@ -20,12 +19,15 @@ export default function ProjectCard({
       <div className="isolate pt-5 px-5 aspect-video relative">
         <div className="relative">
           <div className="flex after:absolute after:aspect after:top-0 after:left-0 after:-z-10 after:bg-reddish/50 after:w-full after:h-full after:translate-1">
-            {project.playbackId && project.video_id && (
-              <VideoPlayer
-                playbackId={project.playbackId}
-                video_id={project.video_id}
-              />
-            )}
+            <img
+              src={project.image.src}
+              alt={project.image.alt}
+              width={1200}
+              height={675}
+              loading="lazy"
+              decoding="async"
+              className="block w-full h-auto aspect-video object-cover"
+            />
           </div>
         </div>
       </div>
@@ -51,7 +53,7 @@ export default function ProjectCard({
           ))}
         </div>
       </div>
-      <div className="flex items-center pt-2 mt-2 mb-2 px-3 pb-2">
+      <div className="flex flex-col items-start gap-2 pt-2 mt-2 mb-2 px-3 pb-2">
         <div className="flex flex-row flex-wrap items-start gap-1">
           {project.website && (
             <Button asChild size="sm">
@@ -98,6 +100,9 @@ export default function ProjectCard({
             </Button>
           )}
         </div>
+        {project.note && (
+          <p className="text-xs text-secondary/70">{project.note}</p>
+        )}
       </div>
     </div>
   );

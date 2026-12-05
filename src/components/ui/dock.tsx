@@ -1,13 +1,16 @@
 import React, { type PropsWithChildren, useRef } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+// `m` + LazyMotion(domMin) instead of `motion` skips the gesture/drag/layout
+// feature bundles; the dock only needs MotionValues bound to style.
+import * as m from "motion/react-m";
 import {
-  motion,
-  MotionValue,
+  domMin,
+  LazyMotion,
   useMotionValue,
   useSpring,
   useTransform,
 } from "motion/react";
-import type { MotionProps } from "motion/react";
+import type { MotionProps, MotionValue } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
@@ -66,27 +69,31 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
     };
 
     return (
-      <motion.div
-        ref={ref}
-        onMouseMove={(e) => mouseX.set(e.pageX)}
-        onMouseLeave={() => mouseX.set(Infinity)}
-        {...props}
-        className={cn(dockVariants({ className }), {
-          "items-start": direction === "top",
-          "items-center": direction === "middle",
-          "items-end": direction === "bottom",
-        })}
-      >
-        {renderChildren()}
-      </motion.div>
+      <LazyMotion features={domMin}>
+        <m.div
+          ref={ref}
+          onMouseMove={(e) => mouseX.set(e.pageX)}
+          onMouseLeave={() => mouseX.set(Infinity)}
+          {...props}
+          className={cn(dockVariants({ className }), {
+            "items-start": direction === "top",
+            "items-center": direction === "middle",
+            "items-end": direction === "bottom",
+          })}
+        >
+          {renderChildren()}
+        </m.div>
+      </LazyMotion>
     );
   },
 );
 
 Dock.displayName = "Dock";
 
-export interface DockIconProps
-  extends Omit<MotionProps & React.HTMLAttributes<HTMLDivElement>, "children"> {
+export interface DockIconProps extends Omit<
+  MotionProps & React.HTMLAttributes<HTMLDivElement>,
+  "children"
+> {
   size?: number;
   magnification?: number;
   disableMagnification?: boolean;
@@ -131,7 +138,7 @@ const DockIcon = ({
   });
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       style={{ width: scaleSize, height: scaleSize, padding }}
       className={cn(
@@ -142,10 +149,11 @@ const DockIcon = ({
       {...props}
     >
       <div>{children}</div>
-    </motion.div>
+    </m.div>
   );
 };
 
 DockIcon.displayName = "DockIcon";
 
+// eslint-disable-next-line react-refresh/only-export-components
 export { Dock, DockIcon, dockVariants };

@@ -3,7 +3,10 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     title: "Mindvale App",
-    img: "url",
+    image: {
+      src: "/projects/mindvale.webp",
+      alt: "Mindvale article list with search, sort and filter controls and a sidebar of tag filters",
+    },
     desc: "Developed a responsive blog platform with JWT authentication, role-based UI, and article workflow management. Implemented real-time search, multi-filter system, markdown editor with live preview, and admin dashboard for content moderation. Featuring dark/light theme toggle, toast notifications, and mobile-first design.",
     tech: [
       "React 18",
@@ -16,17 +19,19 @@ export const projects: Project[] = [
     ],
     source: "https://github.com/osmansemir/Mindvale_Blog_Frontend",
     website: "https://mindvale-blog-frontend.vercel.app/",
-    playbackId: "mkZ01sXvLR7Ui1mT101qj3sNaKhi00pq8m1yKT2OS6Eap4",
-    video_id: "gP3A6mTMNmfw3crextjhaElJFPIZLcuoxmnxr00GXSW00",
+    note: "Demo backend sleeps when idle, so the first load can take up to a minute.",
   },
   {
     title: "Tajalras.net",
-    img: "url",
+    image: {
+      src: "/projects/tajalras.webp",
+      alt: "Taj Alras homepage: headline “Wholesale supply for UAE businesses since 2003” beside a dotted globe",
+    },
     desc: "A responsive business website for Taj Alras, showcasing trust, global sourcing, and wholesale reliability with modern UI, SEO optimization, and direct WhatsApp contact.",
     tech: [
       "React",
-      "NextJS",
-      "Typescript",
+      "Next.js",
+      "TypeScript",
       "Tailwind CSS",
       "shadcn/ui",
       "Supabase",
@@ -34,12 +39,13 @@ export const projects: Project[] = [
     ],
     source: "https://github.com/osmansemir/tajalras.net",
     website: "https://tajalras.net",
-    playbackId: "lar01b9HIkvK53qL01QfRoMV2sYQDGb9uFcjRLUGaHJn00",
-    video_id: "XoFP5Mz01d6JtQZPu2RRjbaZgp2syDVmkMOKV8402hDig",
   },
   {
     title: "Blog Platform API",
-    img: "url",
+    image: {
+      src: "/projects/blog-api.webp",
+      alt: "Diagram of the API: requests pass through Helmet and CORS, rate limiting, JWT and role checks, Zod validation and a controller to MongoDB; articles move from draft to pending review to approved or rejected",
+    },
     desc: "Built a secure RESTful API with JWT authentication, role-based access control (User/Author/Admin), and article workflow management (draft/review/approval system). Implemented full-text search, advanced filtering, pagination, and comprehensive security measures including rate limiting and input validation. Architected with Express.js and MongoDB, featuring robust error handling and logging.",
     tech: [
       "Node.js",
@@ -52,7 +58,5 @@ export const projects: Project[] = [
       "Helmet",
     ],
     source: "https://github.com/osmansemir/Mindvale_Blog_Backend",
-    playbackId: "mkZ01sXvLR7Ui1mT101qj3sNaKhi00pq8m1yKT2OS6Eap4",
-    video_id: "gP3A6mTMNmfw3crextjhaElJFPIZLcuoxmnxr00GXSW00",
   },
 ];

@@ -6,10 +6,10 @@ export default function Hero() {
     >
       <div className="flex flex-col gap-4">
         <h1 className="font-serif inline-block max-sm:mb-8 text-5xl font-bold md:text-7xl">
-          Hi I'm Osman
+          Hi, I'm Osman
         </h1>
         <p className=" inline-block text-xl">
-          I like making realiable visually appealling modern websites using
+          I like making reliable, visually appealing modern websites using
           up-to-date tech
         </p>
       </div>

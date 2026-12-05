@@ -1,6 +1,6 @@
 export const skillsData1 = [
   {
-    name: "Javascript",
+    name: "JavaScript",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -83,7 +83,7 @@ export const skillsData1 = [
     ),
   },
   {
-    name: "React router",
+    name: "React Router",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -100,7 +100,7 @@ export const skillsData1 = [
     skillColor: "bg-reddish text-background dark:text-foreground",
   },
   {
-    name: "TailwindCSS",
+    name: "Tailwind CSS",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -117,7 +117,7 @@ export const skillsData1 = [
     skillColor: "bg-bluish ",
   },
   {
-    name: "ShadCn",
+    name: "shadcn/ui",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -134,13 +134,13 @@ export const skillsData1 = [
   },
   {
     name: "Responsive Design",
-    skillColor: "bg-primary",
+    skillColor: "bg-primary text-white",
   },
 ];
 
 export const skillsData2 = [
   {
-    name: "Npm",
+    name: "npm",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -174,7 +174,7 @@ export const skillsData2 = [
     skillColor: "bg-reddish text-background dark:text-foreground",
   },
   {
-    name: "Github",
+    name: "GitHub",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -226,7 +226,7 @@ export const skillsData2 = [
   },
   {
     name: "SEO",
-    skillColor: "bg-primary",
+    skillColor: "bg-primary text-white",
   },
   {
     name: "Figma",
@@ -298,7 +298,7 @@ export const skillsData3 = [
         />
       </svg>
     ),
-    skillColor: "bg-primary",
+    skillColor: "bg-primary text-white",
   },
   {
     name: "PostgreSQL",
@@ -349,7 +349,7 @@ export const skillsData3 = [
         />
       </svg>
     ),
-    skillColor: "bg-primary",
+    skillColor: "bg-primary text-white",
   },
   {
     name: "Prisma",

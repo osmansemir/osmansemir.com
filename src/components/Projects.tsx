@@ -12,9 +12,9 @@ export default function Projects() {
       )}
     >
       <SectionTitle>Projects</SectionTitle>
-      <h2 className="text-3xl text-center font-bold tracking-tighter mb-10 sm:text-5xl">
+      <p className="text-3xl text-center font-bold tracking-tighter mb-10 sm:text-5xl">
         Check out my latest work
-      </h2>
+      </p>
       <div className="grid md:grid-cols-2 gap-4">
         {projects.map((item) => (
           <ProjectCard key={item.title} project={item} />

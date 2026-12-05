@@ -54,7 +54,7 @@ Accent tokens defined: `primary` (teal), `bluish`, `reddish`, `yellowish`, `oran
 |---|---|---|
 | Typos "realiable", "appealling", "Teck Stack" | ✅ Confirmed on live | WIP fixes all three |
 | Blog Platform API card reuses the Mindvale media | ✅ Confirmed | Cards use **Mux videos**, not screenshots. The API card has the same `playbackId` as Mindvale (`src/data/projectsData.tsx`) |
-| Taj Alras media shows an unfinished page (black circle) | ✅ Confirmed | Visible in the video poster at every width |
+| Taj Alras media shows an unfinished page (black circle) | ✅ Confirmed in the old video | The live site is fine: the black disc is a WebGL globe that only renders with a GPU (headless browsers and some screen recorders show the black backing). New still captured in a GPU-backed browser |
 | Skills marquee repeats items 4× in the DOM, never stops | ✅ Confirmed | `repeat = 4` in `Marquee.tsx`. Live: SR reads each list 4×, no reduced-motion handling. WIP adds `aria-hidden` to copies and pauses under `prefers-reduced-motion`; the motion itself remains |
 | Floating dock covers content while scrolling | ✅ Confirmed | `sticky bottom-3`. See `before/1440-light.png`: the dock sits over the skills rows mid-scroll |
 | Last section has no bottom padding to clear the dock | ⚠️ Not reproduced | At full scroll the contact section clears the dock (`mb-20` on Contact + `mb-7` on dock); see `before/*-bottom.png`. The real problem is the mid-scroll overlap above |
@@ -73,3 +73,25 @@ Accent tokens defined: `primary` (teal), `bluish`, `reddish`, `yellowish`, `oran
 ## Screenshots
 
 `docs/redesign/before/{375,768,1440}-{light,dark}.png` are full-page captures of the live site. The `*-bottom.png` files are viewport captures at maximum scroll (dock position).
+
+## After Phase 2 (quick fixes)
+
+Lighthouse mobile, `vite preview` on localhost, median of 3. Same caveat as the WIP column above.
+
+| | Live baseline | After Phase 2 (local) |
+|---|---|---|
+| Performance | 61 | 96 |
+| Accessibility | 83 | **100** |
+| Best Practices | 96 | 96 |
+| SEO | 91 | **100** |
+| LCP | 4.3 s | 2.1 s |
+| TBT | 520 ms | 80 ms |
+| Page weight | 10.5 MB | 502 KiB |
+
+Best Practices stays at 96 only because the Google Analytics `collect` request is refused on the test machine's network (`errors-in-console`). This is environmental, not a site bug.
+
+Screenshots: `docs/redesign/phase2/`.
+
+### Found during Phase 2
+- **The Mindvale demo backend is down.** `https://mindvale-api.onrender.com/api/articles` didn't respond within 100 s on 2026-12-05. The live demo stays on "Loading articles…" indefinitely, and the card's note ("first load can take up to a minute") is currently wrong. The card image was taken from the existing Mux recording instead.
+- The floating dock still covers content **mid-scroll** (e.g. `phase2/375-dark.png`). The final section clears it. Left for Phase 5, where the dock is to be replaced.

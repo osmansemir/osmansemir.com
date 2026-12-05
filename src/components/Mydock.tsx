@@ -17,9 +17,10 @@ export default function MyDock() {
     >
       <DockIcon>
         <Tooltip>
-          <TooltipTrigger>
-            <a href="#hero">
+          <TooltipTrigger asChild>
+            <a href="#hero" aria-label="Back to top">
               <svg
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -44,9 +45,10 @@ export default function MyDock() {
 
       <DockIcon>
         <Tooltip>
-          <TooltipTrigger>
-            <a href="mailto:hello@osmansemir.com">
+          <TooltipTrigger asChild>
+            <a href="mailto:hello@osmansemir.com" aria-label="Email">
               <svg
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -65,13 +67,15 @@ export default function MyDock() {
 
       <DockIcon>
         <Tooltip>
-          <TooltipTrigger>
+          <TooltipTrigger asChild>
             <a
               href="https://www.linkedin.com/in/osman-semir/"
+              aria-label="LinkedIn"
               target="_blank"
               rel="noopener noreferrer"
             >
               <svg
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -86,19 +90,21 @@ export default function MyDock() {
               </svg>
             </a>
           </TooltipTrigger>
-          <TooltipContent>Linkedin</TooltipContent>
+          <TooltipContent>LinkedIn</TooltipContent>
         </Tooltip>
       </DockIcon>
 
       <DockIcon>
         <Tooltip>
-          <TooltipTrigger>
+          <TooltipTrigger asChild>
             <a
               href="https://www.github.com/osmansemir/"
+              aria-label="GitHub"
               target="_blank"
               rel="noopener noreferrer"
             >
               <svg
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -122,7 +128,7 @@ export default function MyDock() {
               </svg>
             </a>
           </TooltipTrigger>
-          <TooltipContent>Github</TooltipContent>
+          <TooltipContent>GitHub</TooltipContent>
         </Tooltip>
       </DockIcon>
     </Dock>

@@ -1,6 +1,10 @@
-import { createContext, useContext, useEffect, useState } from "react";
-
-type Theme = "dark" | "light" | "system";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
+import {
+  applyTheme,
+  readStoredTheme,
+  ThemeProviderContext,
+  type Theme,
+} from "@/lib/theme";
 
 type ThemeProviderProps = {
   children: React.ReactNode;
@@ -8,17 +12,15 @@ type ThemeProviderProps = {
   storageKey?: string;
 };
 
-type ThemeProviderState = {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-};
-
-const initialState: ThemeProviderState = {
-  theme: "system",
-  setTheme: () => null,
-};
-
-const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
+const listeners = new Set<() => void>();
+// Fallback for when localStorage is unavailable, so the toggle still works.
+let memoryTheme: Theme | null = null;
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
 
 export function ThemeProvider({
   children,
@@ -26,35 +28,30 @@ export function ThemeProvider({
   storageKey = "vite-ui-theme",
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
+  // The server (and hydration) render uses defaultTheme; React then switches
+  // to the stored theme without a hydration mismatch. The <html> class itself
+  // is set by the inline script in index.html before first paint.
+  const theme = useSyncExternalStore(
+    subscribe,
+    () => readStoredTheme(storageKey) || memoryTheme || defaultTheme,
+    () => defaultTheme,
   );
 
-  useEffect(() => {
-    const root = window.document.documentElement;
-
-    root.classList.remove("light", "dark");
-
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-        .matches
-        ? "dark"
-        : "light";
-
-      root.classList.add(systemTheme);
-      return;
-    }
-
-    root.classList.add(theme);
-  }, [theme]);
-
-  const value = {
-    theme,
-    setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, theme);
-      setTheme(theme);
+  const setTheme = useCallback(
+    (next: Theme) => {
+      memoryTheme = next;
+      try {
+        localStorage.setItem(storageKey, next);
+      } catch {
+        // Storage unavailable (e.g. blocked); the change still applies.
+      }
+      applyTheme(next);
+      listeners.forEach((listener) => listener());
     },
-  };
+    [storageKey],
+  );
+
+  const value = useMemo(() => ({ theme, setTheme }), [theme, setTheme]);
 
   return (
     <ThemeProviderContext.Provider {...props} value={value}>
@@ -62,12 +59,3 @@ export function ThemeProvider({
     </ThemeProviderContext.Provider>
   );
 }
-
-export const useTheme = () => {
-  const context = useContext(ThemeProviderContext);
-
-  if (context === undefined)
-    throw new Error("useTheme must be used within a ThemeProvider");
-
-  return context;
-};

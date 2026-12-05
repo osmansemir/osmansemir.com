@@ -1,10 +1,11 @@
 export type Project = {
-  img: string;
+  /** 1200×675 WebP in public/projects/. */
+  image: { src: string; alt: string };
   title: string;
   desc: string;
   tech: string[];
   website?: string;
   source?: string;
-  playbackId?: string;
-  video_id?: string;
+  /** Short muted note shown under the project's buttons. */
+  note?: string;
 };

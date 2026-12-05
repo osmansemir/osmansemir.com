@@ -1,0 +1,4 @@
+# Cloudflare's managed robots.txt (the Content-Signal lines and crawler rules)
+# is prepended to this file at the edge, so it isn't repeated here.
+
+Sitemap: https://www.osmansemir.com/sitemap.xml

@@ -17,7 +17,9 @@ function Skill({ skill }: { skill: Skill }) {
         skill.skillColor,
       )}
     >
-      <span className="pl-1 inline-block">{skill.icon}</span>
+      <span className="pl-1 inline-block" aria-hidden="true">
+        {skill.icon}
+      </span>
       <span className={` px-1 rounded-sm inline-block`}>{skill.name}</span>
     </div>
   );
@@ -26,7 +28,7 @@ function Skill({ skill }: { skill: Skill }) {
 export default function Skills() {
   return (
     <section className="relative w-full">
-      <SectionTitle>Skills and Teck Stack</SectionTitle>
+      <SectionTitle>Skills and Tech Stack</SectionTitle>
       <div className="relative">
         <Marquee pauseOnHover className="[--duration:40s] overflow-x-hidden">
           {skillsData1.map((skill) => (

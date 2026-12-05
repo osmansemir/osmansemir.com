@@ -59,12 +59,18 @@ export function Marquee({
         .map((_, i) => (
           <div
             key={i}
-            className={cn("flex shrink-0 justify-around [gap:var(--gap)]", {
-              "animate-marquee flex-row": !vertical,
-              "animate-marquee-vertical flex-col": vertical,
-              "group-hover:[animation-play-state:paused]": pauseOnHover,
-              "[animation-direction:reverse]": reverse,
-            })}
+            // Copies after the first exist only for the seamless loop, so
+            // hide them from assistive tech to read each item once.
+            aria-hidden={i > 0 ? true : undefined}
+            className={cn(
+              "flex shrink-0 justify-around [gap:var(--gap)] motion-reduce:[animation-play-state:paused]",
+              {
+                "animate-marquee flex-row": !vertical,
+                "animate-marquee-vertical flex-col": vertical,
+                "group-hover:[animation-play-state:paused]": pauseOnHover,
+                "[animation-direction:reverse]": reverse,
+              },
+            )}
           >
             {children}
           </div>
