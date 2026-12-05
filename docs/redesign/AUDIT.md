@@ -95,3 +95,34 @@ Screenshots: `docs/redesign/phase2/`.
 ### Found during Phase 2
 - **The Mindvale demo backend is down.** `https://mindvale-api.onrender.com/api/articles` didn't respond within 100 s on 2026-12-05. The live demo stays on "Loading articles…" indefinitely, and the card's note ("first load can take up to a minute") is currently wrong. The card image was taken from the existing Mux recording instead.
 - The floating dock still covers content **mid-scroll** (e.g. `phase2/375-dark.png`). The final section clears it. Left for Phase 5, where the dock is to be replaced.
+
+## Final (after Phase 5–6)
+
+Lighthouse mobile, `vite preview` on localhost, median of 3 (same caveat as above: re-check on the deploy preview).
+
+| | Live baseline | After Phase 2 | **Final** |
+|---|---|---|---|
+| Performance | 61 | 96 | **100** |
+| Accessibility | 83 | 100 | **100** |
+| Best Practices | 96 | 96 | **96** |
+| SEO | 91 | 100 | **100** |
+| FCP | 4.3 s | — | **0.8 s** |
+| LCP | 4.3 s | 2.1 s | **0.8 s** |
+| TBT | 520 ms | 80 ms | **50 ms** |
+| CLS | 0.001 | 0 | **0** |
+| Page weight | 10.5 MB | 502 KiB | **517 KiB** |
+| Main JS (gzip) | 153 kB + 335 kB Mux on demand | 153 kB | **89 kB** |
+
+Best Practices 96: the only failing audit is `errors-in-console` from the Google Analytics `collect` request being refused on the test machine.
+
+### Phase 6 checklist
+
+- [x] **Responsive:** `scrollWidth − innerWidth = 0` at 320, 375, 768, 1024, 1440, 1920. The centrepiece toggle is usable at 375.
+- [x] **Keyboard:** skip link is the first Tab stop; every control reachable; 3px accent focus ring; toggle works with arrow keys.
+- [x] **Reduced motion:** with `prefers-reduced-motion: reduce`, smooth scroll is off, the image crossfade is 0s, and 0 elements animate.
+- [x] **Contrast:** AA for all text in both themes (lowest: light accent on background, 5.56:1). Lighthouse colour-contrast passes.
+- [x] **Semantics:** one `<h1>`; h2 → h3 in order; `header`, `nav`, `main`, `footer`; alt text on all project images, which follows the toggle.
+- [x] **Performance:** Perf 100, LCP 0.8 s, CLS 0. Fonts self-hosted, preloaded, `font-display: swap`, only Paytone One 400 + Outfit variable.
+- [x] **SEO:** 100. Description, canonical, OG and Twitter tags in the prerendered HTML; OG image redrawn for the new design.
+- [x] **No console errors** in either theme (apart from the blocked GA request above).
+- [x] **Links:** all external links return 200 except LinkedIn, which answers automated requests with `999` (bot block) and must be checked by hand. `mailto:` is correct. The 404 page can't be tested on `vite preview` (it serves the app for every path); check it on the deploy preview.
