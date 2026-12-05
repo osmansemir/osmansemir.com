@@ -47,9 +47,8 @@ export const projects: Project[] = [
     title: "Taj Alras",
     summary:
       "Website for Taj Alras, a Dubai wholesale supplier, so retailers and trade buyers can browse products by category and ask for a quote.",
-    // {{OSMAN: confirm — the Supabase catalogue detail is inferred from the stack list.}}
     challenge:
-      "A product catalogue stored in Supabase, with pages built for search engines and a one-tap WhatsApp quote on every product.",
+      "A product catalogue stored in Supabase, with pages built for search engines and a one-tap WhatsApp enquiry on every product.",
     stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     links: {
       live: "https://tajalras.net",

@@ -45,6 +45,5 @@ Screenshots: `before/` and `after/` at 375, 768 and 1440 px, light and dark.
 1. **Data projects** (incl. the Bradley-Terry rankings): the reserved centrepiece slot and the "data tools" claim need them.
 2. **Mindvale demo backend is down** (`mindvale-api.onrender.com`). Links and note left as they are until it's fixed.
 3. **`alhamdannour-web` repo is private**, so the card has no "View source" link.
-4. **Confirm the Taj Alras "challenge" line** (Supabase catalogue inferred from the stack).
-5. **Resume PDF**: kept as is for now.
-6. **`package-lock.json`** is untracked; the repo uses pnpm (`pnpm-lock.yaml`). Probably delete it.
+4. **Resume PDF**: kept as is for now.
+5. **`package-lock.json`** is untracked; the repo uses pnpm (`pnpm-lock.yaml`). Probably delete it.

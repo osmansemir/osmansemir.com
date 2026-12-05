@@ -21,7 +21,7 @@ Today I build full-stack web apps with React, Next.js, Node.js and PostgreSQL, a
 
 | | Summary | Challenge | Stack |
 |---|---|---|---|
-| **Taj Alras** ★ | Website for Taj Alras, a Dubai wholesale supplier, so retailers and trade buyers can browse products by category and ask for a quote. | A product catalogue stored in Supabase, with pages built for search engines and a one-tap WhatsApp quote on every product. | Next.js, TypeScript, Supabase, Tailwind CSS |
+| **Taj Alras** ★ | Website for Taj Alras, a Dubai wholesale supplier, so retailers and trade buyers can browse products by category and ask for a quote. | A product catalogue stored in Supabase, with pages built for search engines and a one-tap WhatsApp enquiry on every product. | Next.js, TypeScript, Supabase, Tailwind CSS |
 | **Al Hamdan Nour** | Product catalogue for Al Hamdan Nour, a Dubai trading company, showing its Faster Clean cleaning range to supermarkets, hotels and resellers. | English and right-to-left Arabic from one codebase, with every product page, WhatsApp enquiry, sitemap and search listing generated from a single data file. | Next.js, TypeScript, Tailwind CSS, Cloudflare |
 | **Mindvale** | A multi-author blog where authors draft articles and admins review them before they go live. | One interface that changes with the reader's role (reader, author or admin), with instant search, tag filters and a markdown editor with live preview. | React, Vite, Tailwind CSS, React Hook Form, Zod |
 | **Mindvale API** | The REST API behind Mindvale: 22 endpoints covering sign-in, users and article publishing. | A draft → review → approve workflow enforced by JWT roles, with rate limiting, request validation and structured logging. | Node.js, Express, MongoDB, JWT, Zod |
@@ -45,7 +45,7 @@ Button labels: **View live site** · **View source**.
 |---|---|---|---|
 | 1 | ~~Hero headline~~: kept for now (2026-12-05) | `content.ts` | — |
 | 2 | Data projects (incl. Bradley-Terry): Osman will add later | `projects.ts` (end) | Data centrepiece (Phase 5); until then the "data tools" claim has no project behind it |
-| 3 | Confirm the Taj Alras "challenge" line (the Supabase catalogue is inferred from the stack) | `projects.ts` | — |
+| 3 | ~~Taj Alras "challenge" line~~: checked against the repo; "quote" → "enquiry" (2026-12-05) | `projects.ts` | — |
 | 4 | Mindvale demo backend is down; Osman will fix it, so links stay as they are | `projects.ts` | — |
 | 5 | ~~Resume~~: keep the current PDF for now | `content.ts` | — |
 | 6 | Any measurable Taj Alras result (launch date, enquiries)? Optional | — | — |
