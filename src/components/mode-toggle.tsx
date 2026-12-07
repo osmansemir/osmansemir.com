@@ -12,7 +12,7 @@ export function ModeToggle({ className }: { className?: string }) {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       className={cn(
-        "inline-flex size-10 items-center justify-center rounded-full text-ink hover:bg-line cursor-pointer",
+        "inline-flex size-9 sm:size-10 items-center justify-center rounded-full text-ink hover:bg-line cursor-pointer",
         className,
       )}
     >
