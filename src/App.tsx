@@ -18,7 +18,7 @@ export default function App({ pathname }: { pathname: string }) {
   }, []);
 
   return (
-    <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
+    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
       {HOME_PATHS.has(pathname) ? <Home /> : <NotFound />}
     </ThemeProvider>
   );
