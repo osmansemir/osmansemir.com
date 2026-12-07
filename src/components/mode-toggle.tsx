@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 import { MoonIcon, SunIcon } from "./icons";
 
 export function ModeToggle({ className }: { className?: string }) {
-  const { setTheme, theme } = useTheme();
-  const isDark = theme === "dark";
+  const { setTheme, resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
 
   return (
     <button

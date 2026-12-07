@@ -114,19 +114,38 @@
       }
     </script>
 
-    <!-- Apply the saved theme before first paint so the prerendered page doesn't flash. -->
+    <!-- Apply the saved theme before first paint so the prerendered page doesn't flash.
+         Order: the "theme" cookie shared with blog.osmansemir.com, then this site's
+         older localStorage key, then the system theme. Keep in sync with src/lib/theme.ts. -->
     <script>
       (function () {
-        var theme = "light";
+        var colors = { light: "#f6f7f5", dark: "#101213" };
+        var choice = null;
         try {
-          theme = localStorage.getItem("vite-ui-theme") || "light";
+          var match = document.cookie.match(/(?:^|;\s*)theme=([^;]*)/);
+          if (match && (match[1] === "light" || match[1] === "dark")) {
+            choice = match[1];
+          }
         } catch (e) {}
-        if (theme === "system") {
-          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
+        if (!choice) {
+          try {
+            var stored = localStorage.getItem("vite-ui-theme");
+            if (stored === "light" || stored === "dark") choice = stored;
+          } catch (e) {}
         }
+        var theme =
+          choice ||
+          (window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
         document.documentElement.classList.add(theme);
+        if (choice) {
+          var metas = document.querySelectorAll('meta[name="theme-color"]');
+          for (var i = 0; i < metas.length; i++) {
+            metas[i].setAttribute("content", colors[choice]);
+          }
+        }
       })();
     </script>
   </head>
