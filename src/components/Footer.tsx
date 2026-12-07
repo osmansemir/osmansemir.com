@@ -7,6 +7,11 @@ export default function Footer() {
         <p>© {new Date().getFullYear()} Osman Semir · Dubai</p>
         <ul className="flex gap-6">
           <li>
+            <a href={LINKS.blog} className="hover:text-ink hover:underline">
+              Blog
+            </a>
+          </li>
+          <li>
             <a href={LINKS.github} className="hover:text-ink hover:underline">
               GitHub
             </a>

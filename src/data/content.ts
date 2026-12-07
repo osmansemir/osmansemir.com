@@ -6,6 +6,7 @@ export const LINKS = {
   github: "https://github.com/osmansemir",
   linkedin: "https://www.linkedin.com/in/osman-semir/",
   resume: "/resume.pdf",
+  blog: "https://blog.osmansemir.com",
 };
 
 export const content = {
@@ -13,6 +14,7 @@ export const content = {
     { href: "/#work", label: "Work" },
     { href: "/#about", label: "About" },
     { href: "/#contact", label: "Contact" },
+    { href: LINKS.blog, label: "Blog" },
   ],
 
   hero: {
